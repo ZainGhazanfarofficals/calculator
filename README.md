@@ -4,6 +4,10 @@ Estimate how much one employee training session will cost. Training managers can
 
 This calculator addresses a planning problem shared by both roles. The instructor fee is only one part of training expenditure, so a spending decision also needs the cost of employee time and per-person materials.
 
+## Live demo
+
+The deployed version is available at [https://calculator-7erdoyg8e-zainghazanfar169205gmailcoms-projects.vercel.app/](https://calculator-7erdoyg8e-zainghazanfar169205gmailcoms-projects.vercel.app/).
+
 ## Run locally
 
 Use Node.js 24.11.0 (the version in `.nvmrc`) and npm. Docker with Compose is required for local scenario storage. The calculator itself works without MongoDB. Use a current Chrome or another compatible browser.
