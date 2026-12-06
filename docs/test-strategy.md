@@ -1,0 +1,15 @@
+# Employee Training Budget Calculator Test Strategy
+
+Use strict test-first development and stop at the RED approval checkpoint for each [implementation task](implementation-plan.md). Golden fixtures are expected-value literals independently derived from the [user stories](user-stories.md). The [matrix](traceability-matrix.md) maps each acceptance criterion to planned evidence.
+
+| Layer                       | Coverage                                                                                                                           | Verification                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Vitest unit                 | Decimal arithmetic, input normalization, formatting, UTF-8 byte limits, and signed session expiry and tampering                    | `npm run test:unit`                                               |
+| API contract                | Direct calculation handlers and live Next.js endpoints for cookies, validation, response shapes, history, and deletion             | `npm run test:api`                                                |
+| MongoDB integration         | Real writes, canonical snapshots, indexes, expiry, ordering, session isolation, idempotency, and payload deletion                  | `npm run test:integration`                                        |
+| Playwright browser and HTTP | Calculator acceptance cases, history workflows, stale or malformed responses, and retries after injected failures                  | `docker compose up -d mongodb` then `npm run test:e2e`            |
+| Playwright outage mode      | Real Next.js server with an unreachable loopback MongoDB URI, correct calculation and preserved state, and `503` storage responses | `KC_E2E_MODE=outage npm run test:e2e -- tests/e2e/outage.spec.ts` |
+| Accessibility               | Browser keyboard submission, focus restoration, and axe in results, validation, and delete confirmation                            | `calculator.spec.ts` and `scenario-actions.spec.ts`               |
+| Release                     | Lint, typecheck, formatting, coverage, production build, and normal Playwright checks                                              | `npm run verify`                                                  |
+
+Vitest uses Node.js and does not load project environment files. Playwright starts its own server with explicit test-only settings and a generated database name on loopback MongoDB. The worker-scoped MongoDB fixture verifies the host and database prefix before opening a connection and closes it when the worker ends. Shared inputs and independently calculated expected values live in `tests/fixtures/training.ts`. Recovery scenarios inject a single failure, then retry against the real test database. The outage suite runs separately without stopping any existing database.

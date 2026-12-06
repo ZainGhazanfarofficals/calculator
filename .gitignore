@@ -39,3 +39,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+/coverage/
+/playwright-report/
+/test-results/
+/playwright/.cache/
+
+# Build artifacts
+/.next/
+/out/
+/dist/
+
+# Local configuration
+/.vercel/
+/.codex/
+/.superpowers/
+.DS_Store

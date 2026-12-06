@@ -1,0 +1,13 @@
+# Defect Log
+
+| Finding                                                                                      | Resolution or evidence                                                                                                                          |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| A browser extension added an attribute before React hydration                                | Confirmed the mismatch came from the extension. Clean Chromium passed the hydration regression.                                                 |
+| Scenario history returned `503` before contacting MongoDB on the development workstation     | Configured a local signing key. A new session and a subsequent history read both returned `200`. Reviewers generate their own key during setup. |
+| An incomplete calculation or an unexpected delete acknowledgment could be treated as success | Added response validation and required the documented HTTP `204` status for deletion. Both browser regressions now check recovery.              |
+| TypeScript could not find `LayoutProps` on a fresh install                                   | Run `next typegen` before typechecking.                                                                                                         |
+| Stalled requests kept calculator and scenario actions waiting indefinitely                   | Apply an eight-second request deadline and release the history lock when a request times out.                                                   |
+| Restoring a temporarily edited draft discarded the retry ID for an unconfirmed save          | Keep the retry ID while editing and reuse it when the draft's field values are restored.                                                        |
+| Reopening a saved scenario left its results offscreen                                        | Focus the results heading after loading the saved inputs and calculation.                                                                       |
+| Letter case could let a replay create a second record for the same save UUID                 | Store new IDs in lowercase and match existing IDs without regard to case, including deletion markers.                                           |
+| History stayed stale after a change in another tab                                           | Allow manual refresh without clearing the active calculation. Refresh automatically if an entry can no longer be opened.                        |

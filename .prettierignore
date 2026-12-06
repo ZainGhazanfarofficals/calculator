@@ -1,0 +1,16 @@
+# Generated sources and test output
+/.next/
+/.superpowers/
+/.codex/
+/coverage/
+/playwright-report/
+/test-results/
+/src/components/ui/
+/next-env.d.ts
+
+# Preserve supplied assessment materials and original transcripts
+/docs/assignment.md
+/transcripts/
+
+# Local configuration
+/.env*
